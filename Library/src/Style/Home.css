@@ -1,0 +1,19 @@
+* {
+    margin: 0;
+    box-sizing: border-box;
+}
+
+.home-container {
+    display: flex;
+    flex-direction: column;
+}
+
+#library-img {
+    width: 95%;
+    margin-left: 13px;
+    border-radius: 1%;
+}
+
+.home-container1 {
+    display: flex;
+}
