@@ -1,6 +1,22 @@
 import React from "react";
+import { useState } from "react";
+import { useAuth } from "../Context/auth.jsx";
 import {NavLink } from "react-router-dom";
+import toast from "react-hot-toast";  
 const Header = (props) => {
+
+  const [auth, setAuth] = useAuth();
+  const handleLogout = () => {
+    console.log("AUTH:", auth);
+    setAuth({
+      ...auth,
+      user: null,
+      token: "",
+    });
+    localStorage.removeItem("auth");
+    toast.success("Logout successfully");
+  };
+
 
     const headerstyle = {
       background: "#212240",
@@ -31,15 +47,41 @@ const Header = (props) => {
                 <NavLink to="/books" className="nav-link">Books</NavLink>
               </li>
               <li className="nav-item">
-                <NavLink to="/register" className="nav-link">Register</NavLink>
-              </li>
-              <li className="nav-item">
-                <NavLink to="/login" className="nav-link">Login</NavLink>
-              </li>
-              <li className="nav-item">
                 <NavLink to="/cart" className="nav-link">Cart</NavLink>
               </li>
+              
             </ul>
+
+            {!auth?.user ? (
+        <>
+        <li className="nav-item me-3" style={{listStyle: "none"}}>
+          <NavLink to="/register" className="nav-link" style={{ color: "white" }}>Register</NavLink>
+        </li>
+        <li className="nav-item me-3" style={{listStyle: "none"}}>
+          <NavLink to="/login" className="nav-link" style={{ color: "white" }}>Login</NavLink>
+        </li>
+        </>
+        ) : (
+          <>
+          <li className="nav-item dropdown" style={{listStyle: "none"}}>
+            <NavLink className="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" style={{border: "none",color: "white"}}>
+              {auth?.user?.firstname}
+            </NavLink>
+            <ul className="dropdown-menu">
+              <li>
+                <NavLink to={`/dashboard/${auth?.user?.role === 1 ? "admin" : "user"}`} className="dropdown-item">
+                Dashboard
+                </NavLink>
+              </li>
+              <li>
+                <NavLink onClick={handleLogout} to="/login" className="dropdown-item">
+                Logout
+                </NavLink>
+              </li>
+            </ul>
+          </li>
+          </>
+        )}
             <form className="d-flex">
               <input
                 className="form-control me-2"
@@ -47,7 +89,7 @@ const Header = (props) => {
                 placeholder="Search"
                 aria-label="Search"
               />
-             <button class="btn btn-sm btn-outline-secondary" type="button">Search</button>
+             <button className="btn btn-sm btn-outline-secondary" type="button">Search</button>
             </form>
           </div>
         </div>

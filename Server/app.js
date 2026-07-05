@@ -2,6 +2,9 @@ import express from "express";
 import mongoose from "mongoose";
 import dotenv from "dotenv";
 import connectDB from "./config/db.js";
+import AuthRouter from  "./routers/AuthRouter.js"
+import GenreRouter from "./routers/GenreRouter.js";
+import BookRouter from "./routers/BookRouter.js";
 import cors from "cors";
 const app = express();
 app.use(cors());
@@ -16,6 +19,16 @@ dotenv.config({path:"./config.env"});
 
 app.use(express.json());
 connectDB();
+
+app.use("/api/v1/auth", AuthRouter);
+
+app.use("/api/v1/genre", GenreRouter);
+
+app.use("/api/v1/book", BookRouter);
+
+app.use("/api/v1/update-book", BookRouter);
+
+
 
 app.get("/", (req, res) => {
     res.send("<h4>Hello from Serverer</h4>")
